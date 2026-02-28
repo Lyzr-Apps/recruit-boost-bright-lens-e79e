@@ -1,0 +1,115 @@
+{
+  "workflow": {
+    "name": "Recruitment Assistant AI System",
+    "description": "Multi-agent recruitment pipeline with 7 independent agents covering the full hiring lifecycle from candidate sourcing through offer letter generation.",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Job Description & Recruitment Request",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "candidate_sourcing_agent",
+        "type": "Agent",
+        "label": "Candidate Sourcing Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20bc95988e359c641d66c",
+        "provider": "perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.3,
+        "top_p": 1,
+        "capabilities": ["web_search"]
+      },
+      {
+        "id": "candidate_matching_agent",
+        "type": "Agent",
+        "label": "Candidate Matching Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20bca5988e359c641d66e",
+        "provider": "openai",
+        "model": "gpt-5.2",
+        "temperature": 0.3,
+        "top_p": 1,
+        "capabilities": []
+      },
+      {
+        "id": "candidate_evaluation_agent",
+        "type": "Agent",
+        "label": "Candidate Evaluation Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20bcada0231e7be200e0c",
+        "provider": "openai",
+        "model": "gpt-5.2",
+        "temperature": 0.4,
+        "top_p": 0.95,
+        "capabilities": []
+      },
+      {
+        "id": "interview_scheduler_agent",
+        "type": "Agent",
+        "label": "Interview Scheduler Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20be123280dbe3341157c",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "capabilities": ["google_calendar"],
+        "tools": ["GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_LIST_CALENDARS"]
+      },
+      {
+        "id": "interview_analysis_agent",
+        "type": "Agent",
+        "label": "Interview Analysis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20bcb02d3f91219b9b3e4",
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5",
+        "temperature": 0.3,
+        "top_p": 1,
+        "capabilities": []
+      },
+      {
+        "id": "compensation_negotiation_agent",
+        "type": "Agent",
+        "label": "Compensation Negotiation Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20bcbbf1c1e2382dd5ede",
+        "provider": "openai",
+        "model": "gpt-5.2",
+        "temperature": 0.4,
+        "top_p": 0.95,
+        "capabilities": []
+      },
+      {
+        "id": "offer_letter_agent",
+        "type": "Agent",
+        "label": "Offer Letter Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20bcbda0231e7be200e0e",
+        "provider": "openai",
+        "model": "gpt-5.2",
+        "temperature": 0.5,
+        "top_p": 0.95,
+        "capabilities": ["file_output"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Recruitment Pipeline Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {"source": "input_node", "target": "candidate_sourcing_agent"},
+      {"source": "candidate_sourcing_agent", "target": "candidate_matching_agent"},
+      {"source": "candidate_matching_agent", "target": "candidate_evaluation_agent"},
+      {"source": "candidate_evaluation_agent", "target": "interview_scheduler_agent"},
+      {"source": "interview_scheduler_agent", "target": "interview_analysis_agent"},
+      {"source": "interview_analysis_agent", "target": "compensation_negotiation_agent"},
+      {"source": "compensation_negotiation_agent", "target": "offer_letter_agent"},
+      {"source": "offer_letter_agent", "target": "output_node"}
+    ]
+  }
+}

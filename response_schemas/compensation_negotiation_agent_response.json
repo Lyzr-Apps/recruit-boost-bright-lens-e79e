@@ -1,0 +1,50 @@
+{
+  "agent_name": "Compensation Negotiation Agent",
+  "agent_id": "69a20bcbbf1c1e2382dd5ede",
+  "description": "Manages salary negotiation dialogue within defined budget constraints and market benchmarks. Suggests counter-offers, evaluates candidate expectations, and recommends optimal compensation packages.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidate_name": "string",
+    "negotiation_status": "string",
+    "current_offer": {
+      "base_salary": "number",
+      "bonus": "string",
+      "equity": "string",
+      "benefits": "string",
+      "total_compensation": "string"
+    },
+    "candidate_expectation": {
+      "requested_salary": "number",
+      "notes": "string"
+    },
+    "counter_offer_suggestion": {
+      "recommended_salary": "number",
+      "justification": "string",
+      "market_benchmark": "string"
+    },
+    "negotiation_advice": "string"
+  },
+  "example_response": {
+    "candidate_name": "sample string",
+    "negotiation_status": "sample string",
+    "current_offer": {
+      "base_salary": 0,
+      "bonus": "sample string",
+      "equity": "sample string",
+      "benefits": "sample string",
+      "total_compensation": "sample string"
+    },
+    "candidate_expectation": {
+      "requested_salary": 0,
+      "notes": "sample string"
+    },
+    "counter_offer_suggestion": {
+      "recommended_salary": 0,
+      "justification": "sample string",
+      "market_benchmark": "sample string"
+    },
+    "negotiation_advice": "sample string"
+  }
+}

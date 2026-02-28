@@ -1,0 +1,48 @@
+{
+  "agent_name": "Candidate Sourcing Agent",
+  "agent_id": "69a20bc95988e359c641d66c",
+  "description": "Searches the web for candidate profiles matching job descriptions across LinkedIn, Indeed, and other platforms. Returns structured shortlists with profile summaries, skills, and contact info.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidates": [
+      {
+        "name": "string",
+        "current_title": "string",
+        "company": "string",
+        "location": "string",
+        "skills": [
+          "string"
+        ],
+        "experience_years": "number",
+        "profile_summary": "string",
+        "source_platform": "string",
+        "profile_url": "string",
+        "contact_info": "string"
+      }
+    ],
+    "search_summary": "string",
+    "total_found": "number"
+  },
+  "example_response": {
+    "candidates": [
+      {
+        "name": "sample string",
+        "current_title": "sample string",
+        "company": "sample string",
+        "location": "sample string",
+        "skills": [
+          "sample string"
+        ],
+        "experience_years": 0,
+        "profile_summary": "sample string",
+        "source_platform": "sample string",
+        "profile_url": "sample string",
+        "contact_info": "sample string"
+      }
+    ],
+    "search_summary": "sample string",
+    "total_found": 0
+  }
+}

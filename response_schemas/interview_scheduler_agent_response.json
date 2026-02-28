@@ -1,0 +1,42 @@
+{
+  "agent_name": "Interview Scheduler Agent",
+  "agent_id": "69a20be123280dbe3341157c",
+  "description": "Coordinates interview scheduling by checking calendar availability, sending invites to candidates and panelists, and managing follow-up reminders. Handles rescheduling requests.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scheduled_interviews": [
+      {
+        "candidate_name": "string",
+        "interview_date": "string",
+        "interview_time": "string",
+        "duration_minutes": "number",
+        "panelists": [
+          "string"
+        ],
+        "meeting_link": "string",
+        "calendar_event_id": "string",
+        "status": "string"
+      }
+    ],
+    "scheduling_summary": "string"
+  },
+  "example_response": {
+    "scheduled_interviews": [
+      {
+        "candidate_name": "sample string",
+        "interview_date": "sample string",
+        "interview_time": "sample string",
+        "duration_minutes": 0,
+        "panelists": [
+          "sample string"
+        ],
+        "meeting_link": "sample string",
+        "calendar_event_id": "sample string",
+        "status": "sample string"
+      }
+    ],
+    "scheduling_summary": "sample string"
+  }
+}

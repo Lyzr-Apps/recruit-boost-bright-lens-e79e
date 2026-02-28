@@ -1,0 +1,48 @@
+{
+  "agent_name": "Interview Analysis Agent",
+  "agent_id": "69a20bcb02d3f91219b9b3e4",
+  "description": "Analyzes interview transcripts/notes and compiles structured, unbiased evaluation reports with scoring across predefined competency areas, red flags, and hire/no-hire recommendations.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidate_name": "string",
+    "role_title": "string",
+    "overall_score": "number",
+    "recommendation": "string",
+    "competency_scores": [
+      {
+        "competency": "string",
+        "score": "number",
+        "evidence": "string"
+      }
+    ],
+    "strengths": [
+      "string"
+    ],
+    "red_flags": [
+      "string"
+    ],
+    "detailed_analysis": "string"
+  },
+  "example_response": {
+    "candidate_name": "sample string",
+    "role_title": "sample string",
+    "overall_score": 0,
+    "recommendation": "sample string",
+    "competency_scores": [
+      {
+        "competency": "sample string",
+        "score": 0,
+        "evidence": "sample string"
+      }
+    ],
+    "strengths": [
+      "sample string"
+    ],
+    "red_flags": [
+      "sample string"
+    ],
+    "detailed_analysis": "sample string"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "agent_name": "Offer Letter Agent",
+  "agent_id": "69a20bcbda0231e7be200e0e",
+  "description": "Drafts personalized offer letters incorporating finalized compensation, role details, start date, and benefits. Outputs a professional, ready-to-send PDF document.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidate_name": "string",
+    "role_title": "string",
+    "offer_details": {
+      "start_date": "string",
+      "base_salary": "number",
+      "bonus_structure": "string",
+      "equity": "string",
+      "benefits_summary": "string",
+      "reporting_to": "string"
+    },
+    "letter_content": "string",
+    "status": "string"
+  },
+  "example_response": {
+    "candidate_name": "sample string",
+    "role_title": "sample string",
+    "offer_details": {
+      "start_date": "sample string",
+      "base_salary": 0,
+      "bonus_structure": "sample string",
+      "equity": "sample string",
+      "benefits_summary": "sample string",
+      "reporting_to": "sample string"
+    },
+    "letter_content": "sample string",
+    "status": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
